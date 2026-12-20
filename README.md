@@ -5,11 +5,11 @@ A comprehensive offline BCS (Bangladesh Civil Service) exam preparation app for 
 ![Android](https://img.shields.io/badge/Android-24%2B-brightgreen)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-blue)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM_2024-purple)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+![License](https://img.shields.io/badge/License-GPLv3-blue)
 
 ## ✨ Features
 
-- **16,000+ MCQ questions** across all BCS subjects
+- **160,000+ MCQ questions** across BCS, Primary, NTRCA, Job Solution (608+ sets) & all syllabus topics
 - **Offline TTS** — Bengali text-to-speech for explanations
 - **Smart Study** — adaptive learning with spaced repetition
 - **OMR Sheet Generator & Scanner** — single/multi-page, 200+ questions, QR-authenticated
@@ -83,10 +83,10 @@ See `tools/README.md` for full documentation.
 
 ## 📦 APK Size
 
-After removing bundled voice models, the APK is ~127MB:
-- Question database: ~66MB
-- Dictionary: ~4.5MB
-- App code + resources: ~56MB
+The signed, R8-minified release APK (`v1.0.6`) is **~43 MB**:
+- Pre-seeded question database (`bcs_guru_seeded.db.gz`): **~32.8 MB** (160,882 questions)
+- Offline English–Bengali dictionary: **~4.5 MB**
+- App code & resources (R8-minified): **~5.7 MB**
 
 ## 🔧 ProGuard / R8
 
@@ -99,7 +99,8 @@ ProGuard rules are in `app/proguard-rules.pro`. Use the Version Manager's auto-s
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE) for details.
+- **App Source Code**: GNU General Public License v3.0 (GPL v3.0) — see [LICENSE](LICENSE) for details.
+- **Bundled Question Database**: Copyright © isroffline. All rights reserved. Licensed for personal, non-commercial educational study inside BCS Guru; bulk redistribution and AI/LLM training are prohibited (individual questions, personal notes, or study excerpts may be shared separately).
 
 ---
 
