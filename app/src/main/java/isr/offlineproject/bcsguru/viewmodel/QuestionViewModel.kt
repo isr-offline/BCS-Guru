@@ -1668,6 +1668,7 @@ class QuestionViewModel(
     val changelogState: StateFlow<ChangelogState?> = _changelogState
 
     fun checkForUpdates(context: android.content.Context) {
+        _updateCheckResult.value = null
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             val checker = isr.offlineproject.bcsguru.service.AppUpdateChecker(context)
             val result = checker.checkForUpdates()

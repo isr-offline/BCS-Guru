@@ -96,8 +96,12 @@ class AppUpdateChecker(private val context: Context) {
      * Returns true if `latest` is strictly newer than `installed`.
      */
     fun isVersionNewer(latest: String, installed: String): Boolean {
-        val l = latest.split(".").mapNotNull { it.toIntOrNull() }
-        val i = installed.split(".").mapNotNull { it.toIntOrNull() }
+        fun parseParts(v: String): List<Int> =
+            v.trim().removePrefix("v").removePrefix("V")
+                .split(".")
+                .mapNotNull { seg -> Regex("^\\d+").find(seg.trim())?.value?.toIntOrNull() }
+        val l = parseParts(latest)
+        val i = parseParts(installed)
         for (idx in 0 until maxOf(l.size, i.size)) {
             val lv = l.getOrElse(idx) { 0 }
             val iv = i.getOrElse(idx) { 0 }
@@ -113,11 +117,15 @@ class AppUpdateChecker(private val context: Context) {
     fun checkForUpdates(): UpdateCheckResult {
         // Developer network kill switch: never touch the network.
         if (NetworkGate.isBlocked()) return UpdateCheckResult(false, error = BengaliErrors.KILL_SWITCH)
-        // Try GitHub Releases API first (auto-discovers new tags)
+        // Try GitHub Releases API first (rich release notes + exact byte size)
         val githubResult = checkViaGitHubApi()
         if (githubResult != null) return githubResult
 
-        // Fallback: check static version.json
+        // Fallback 1: GitHub web release redirect (immune to unauthenticated 60/hr API rate limits)
+        val webResult = checkViaGitHubWebRelease()
+        if (webResult != null) return webResult
+
+        // Fallback 2: check static version.json
         return checkViaStaticManifest()
     }
 
@@ -128,51 +136,137 @@ class AppUpdateChecker(private val context: Context) {
     private fun checkViaGitHubApi(): UpdateCheckResult? {
         return try {
             val url = URL(githubApiUrl)
-            val connection = url.openConnection() as HttpURLConnection
-            connection.connectTimeout = 8_000
-            connection.readTimeout = 8_000
-            connection.setRequestProperty("Accept", "application/json")
-            connection.setRequestProperty("User-Agent", "BCS-Guru/${getInstalledVersionName()} (Android)")
-            connection.requestMethod = "GET"
+            val connection = (url.openConnection() as HttpURLConnection).apply {
+                connectTimeout = 8_000
+                readTimeout = 8_000
+                instanceFollowRedirects = true
+                setRequestProperty("Accept", "application/vnd.github+json")
+                setRequestProperty("User-Agent", "BCS-Guru/${getInstalledVersionName()} (Android)")
+                requestMethod = "GET"
+            }
 
             if (connection.responseCode != HttpURLConnection.HTTP_OK) {
-                return null // fallback to static manifest
+                return checkViaGitHubReleasesList()
             }
 
             val jsonString = connection.inputStream.bufferedReader().use { it.readText() }
-            val release = gson.fromJson(jsonString, Map::class.java) ?: return null
+            val release = gson.fromJson(jsonString, Map::class.java) ?: return checkViaGitHubReleasesList()
+            parseGitHubRelease(release) ?: checkViaGitHubReleasesList()
+        } catch (_: Exception) {
+            null // fallback to static manifest
+        }
+    }
 
-            val tagName = release["tag_name"] as? String ?: return null
-            val versionName = tagName.removePrefix("v")
-            val body = (release["body"] as? String) ?: ""
+    private fun checkViaGitHubReleasesList(): UpdateCheckResult? {
+        return try {
+            val url = URL(githubReleasesUrl)
+            val connection = (url.openConnection() as HttpURLConnection).apply {
+                connectTimeout = 8_000
+                readTimeout = 8_000
+                instanceFollowRedirects = true
+                setRequestProperty("Accept", "application/vnd.github+json")
+                setRequestProperty("User-Agent", "BCS-Guru/${getInstalledVersionName()} (Android)")
+                requestMethod = "GET"
+            }
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
+            val jsonString = connection.inputStream.bufferedReader().use { it.readText() }
+            val list = gson.fromJson(jsonString, List::class.java) ?: return null
+            val firstRelease = list.firstOrNull() as? Map<*, *> ?: return null
+            parseGitHubRelease(firstRelease)
+        } catch (_: Exception) {
+            null
+        }
+    }
 
-            // Find APK asset
-            val assets = release["assets"] as? List<*> ?: return null
-            val matched = assets.firstOrNull { asset ->
-                val name = (asset as? Map<*, *>)?.get("name") as? String ?: ""
-                name.endsWith(".apk")
-            } ?: return null
-            val apkAsset = matched as? Map<*, *> ?: return null
+    private fun parseGitHubRelease(release: Map<*, *>): UpdateCheckResult? {
+        val tagName = release["tag_name"] as? String ?: return null
+        val versionName = tagName.trim().removePrefix("v").removePrefix("V")
+        val body = (release["body"] as? String) ?: ""
+        val htmlUrl = (release["html_url"] as? String) ?: ""
 
-            val downloadUrl = apkAsset["browser_download_url"] as? String ?: return null
-            val sizeBytes = (apkAsset["size"] as? Number)?.toLong() ?: 0L
-            val sizeMb = sizeBytes / (1024.0 * 1024.0)
+        val assets = release["assets"] as? List<*>
+        val apkAsset = assets?.firstOrNull { asset ->
+            val name = (asset as? Map<*, *>)?.get("name") as? String ?: ""
+            name.endsWith(".apk", ignoreCase = true)
+        } as? Map<*, *>
+
+        val downloadUrl = (apkAsset?.get("browser_download_url") as? String) ?: htmlUrl
+        if (downloadUrl.isBlank()) return null
+        val sizeBytes = (apkAsset?.get("size") as? Number)?.toLong() ?: 0L
+        val sizeMb = sizeBytes / (1024.0 * 1024.0)
+
+        val manifest = UpdateManifest(
+            versionCode = 0, // compared via versionName
+            versionName = versionName,
+            downloadUrl = downloadUrl,
+            downloadSizeMb = Math.round(sizeMb * 10.0) / 10.0,
+            releaseNotes = normalizeMarkdown(body).take(500),
+            releaseDate = (release["published_at"] as? String ?: "").take(10)
+        )
+
+        return UpdateCheckResult(
+            hasUpdate = isVersionNewer(versionName, getInstalledVersionName()),
+            manifest = manifest
+        )
+    }
+
+    /**
+     * Rate-limit-free fallback using GitHub's public web release redirect:
+     * /releases/latest -> /releases/tag/<tag>, then /releases/expanded_assets/<tag>
+     * to discover the attached .apk asset URL.
+     */
+    private fun checkViaGitHubWebRelease(): UpdateCheckResult? {
+        return try {
+            val latestUrl = URL("https://github.com/isr-offline/BCS-Guru/releases/latest")
+            val conn = (latestUrl.openConnection() as HttpURLConnection).apply {
+                connectTimeout = 8_000
+                readTimeout = 8_000
+                instanceFollowRedirects = true
+                setRequestProperty("User-Agent", "BCS-Guru/${getInstalledVersionName()} (Android)")
+                requestMethod = "GET"
+            }
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) return null
+            val finalUrl = conn.url.toString()
+            conn.inputStream.close()
+
+            val tagMatch = Regex("""/releases/tag/([^/?#]+)""").find(finalUrl) ?: return null
+            val rawTag = java.net.URLDecoder.decode(tagMatch.groupValues[1], "UTF-8").trim()
+            val versionName = rawTag.removePrefix("v").removePrefix("V")
+
+            var downloadUrl = finalUrl
+            var releaseNotes = ""
+            try {
+                val assetsUrl = URL("https://github.com/isr-offline/BCS-Guru/releases/expanded_assets/$rawTag")
+                val aConn = (assetsUrl.openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 8_000
+                    readTimeout = 8_000
+                    instanceFollowRedirects = true
+                    setRequestProperty("User-Agent", "BCS-Guru/${getInstalledVersionName()} (Android)")
+                }
+                if (aConn.responseCode == HttpURLConnection.HTTP_OK) {
+                    val html = aConn.inputStream.bufferedReader().use { it.readText() }
+                    val apkMatch = Regex("""href="([^"]*?/releases/download/[^"]+?\.apk)"""").find(html)
+                    if (apkMatch != null) {
+                        val href = apkMatch.groupValues[1]
+                        downloadUrl = if (href.startsWith("http")) href else "https://github.com$href"
+                    }
+                }
+            } catch (_: Exception) {}
 
             val manifest = UpdateManifest(
-                versionCode = 0, // not used — we compare version strings below
+                versionCode = 0,
                 versionName = versionName,
                 downloadUrl = downloadUrl,
-                downloadSizeMb = Math.round(sizeMb * 10.0) / 10.0,
-                releaseNotes = normalizeMarkdown(body).take(500),
-                releaseDate = (release["published_at"] as? String ?: "").take(10)
+                downloadSizeMb = 0.0,
+                releaseNotes = releaseNotes,
+                releaseDate = ""
             )
-
             UpdateCheckResult(
                 hasUpdate = isVersionNewer(versionName, getInstalledVersionName()),
                 manifest = manifest
             )
         } catch (_: Exception) {
-            null // fallback to static manifest
+            null
         }
     }
 
