@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/clock_widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@drawable/widget_background_vibrant"
+    android:padding="10dp">
+
+    <!-- AnalogClock ticks by itself (it's on the RemoteViews whitelist and
+         self-updates every minute — unlike TextView it can't go stale). -->
+    <AnalogClock
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:dial="@drawable/widget_clock_dial"
+        android:hand_hour="@drawable/widget_clock_hand_hour"
+        android:hand_minute="@drawable/widget_clock_hand_minute" />
+
+    <TextView
+        android:id="@+id/clock_widget_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="বুধবার, ১২ আগস্ট"
+        android:textColor="#EEFFFFFF"
+        android:textSize="10sp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="BCS Guru"
+        android:textColor="#CCFFFFFF"
+        android:textSize="9sp" />
+
+</LinearLayout>

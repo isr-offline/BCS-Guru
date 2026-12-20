@@ -1,0 +1,103 @@
+# ── Android / Gradle ──────────────────────────────────────────
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+keystore.properties
+bcsguru-release.keystore
+app/build/
+app/release/
+*.apk
+*.aab
+*.ap_
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+venv/
+.venv/
+env/
+.env
+
+# ── IDEs ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.lnk
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+build_output.txt
+missing_topics_log.txt
+
+# ── Temporary / Generated ────────────────────────────────────
+.preview_tmp/
+.freebuff/
+*.tmp
+*.bak
+omr_*.html
+
+# ── Large binary assets (keep out of git) ────────────────────
+*.tar.bz2
+*.tar.gz
+*.zip
+Selective-BD-Map-main.zip
+vits-coqui-bn-custom_female.tar.bz2
+vits-mimic3-bn-multi_low.tar.bz2
+
+# ── Exclude large/borrowed directories ──────────────────────
+Litube-master/
+super_user/AppDir/
+super_user/venv/
+question_bank/bcs_app/venv/
+mcq_generator/venv/
+poets/
+poets3/
+NTRCA/
+primary_batch/
+Sold/
+topics4/
+*.tar.bz2
+*.tar.gz
+*.zip
+version.json
+bcsguru-release.keystore
+keystore.properties
+local.properties
+
+# ── Question data (large CSV/TXT, kept in DB) ──────────────
+topics/
+topics3/
+topics_fin/
+question_bank/
+*.csv
+*.tsv

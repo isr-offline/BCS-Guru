@@ -1,0 +1,80 @@
+# ── BCS Guru Baseline Profile ──────────────────────────────────
+# This file tells the Android Runtime (ART) which classes and
+# methods to AOT-compile ahead of time, giving ~30-40% faster
+# cold startup on Android 13+ (baseline profiles) and instant
+# startup on Android 15+ (cloud profiles).
+#
+# Generated for the BCS Guru app — startup-critical paths are
+# listed below to ensure the first launch is snappy.
+# ───────────────────────────────────────────────────────────────
+
+# ── Activity & Entry Point ──
+HSPLandroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+HSPLandroidx/activity/ComponentActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLandroidx/activity/compose/ComponentActivityKt;->setContent(Landroidx/activity/ComponentActivity;Lkotlin/jvm/functions/Function2;)V
+HSPLandroidx/activity/ComponentActivity;->enableEdgeToEdge()V
+HSPLisr/offlineproject/bcsguru/MainActivity;->onCreate(Landroid/os/Bundle;)V
+
+# ── Jetpack Compose Initialization ──
+HSPLandroidx/compose/ui/platform/ComposeView;-><init>(Landroid/content/Context;)V
+HSPLandroidx/compose/ui/platform/AndroidComposeView;-><init>(Landroid/content/Context;)V
+HSPLandroidx/compose/runtime/ComposerImpl;-><init>()V
+HSPLandroidx/compose/foundation/layout/BoxKt;->Box(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSPLandroidx/compose/foundation/layout/ColumnKt;->Column(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSLandroidx/compose/foundation/layout/RowKt;->Row(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSPLandroidx/compose/foundation/layout/FillMaxSizeKt;->fillMaxSize(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+HSLandroidx/compose/foundation/layout/PaddingKt;->padding(Landroidx/compose/ui/Modifier;FFFF)Landroidx/compose/ui/Modifier;
+
+# ── Material 3 Theme ──
+HSPLandroidx/compose/material3/MaterialThemeKt;->MaterialTheme(Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/Typography;Landroidx/compose/material3/Shapes;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+HSPLisr/offlineproject/bcsguru/ui/theme/BCSGuruThemeKt;->BCSGuruTheme(ZLandroidx/compose/runtime/Composer;II)V
+
+# ── Navigation & Drawer ──
+HSLandroidx/compose/material3/ModalNavigationDrawerKt;->ModalNavigationDrawer(Landroidx/compose/material3/DrawerState;ZLandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSLandroidx/compose/material3/ModalDrawerSheetKt;->ModalDrawerSheet(Landroidx/compose/ui/Modifier;Landroidx/compose/material3/DrawerSheetDefaults;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSLandroidx/compose/material3/NavigationBarKt;->NavigationBar(Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/graphics/Color;Landroidx/compose/ui/graphics/Color;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSLandroidx/compose/material3/NavigationBarItemKt;->NavigationBarItem(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/material3/NavigationBarItemColors;Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
+
+# ── Animated Transitions ──
+HSLandroidx/compose/animation/AnimatedContentKt;->AnimatedContent(Ljava/lang/Object;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSLandroidx/compose/animation/core/TweenSpec;-><init>(F)V
+HSLandroidx/compose/animation/core/SpringSpec;-><init>(FF)V
+
+# ── Lazy Lists (used on most screens) ──
+HSLandroidx/compose/foundation/lazy/LazyColumnKt;->LazyColumn(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSLandroidx/compose/foundation/lazy/LazyRowKt;->LazyRow(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSLandroidx/compose/foundation/lazy/grid/LazyVerticalGridKt;->LazyVerticalGrid(Landroidx/compose/foundation/lazy/grid/GridCells;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+
+# ── Scaffold & Surface ──
+HSPLandroidx/compose/material3/ScaffoldKt;->Scaffold(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+HSLandroidx/compose/material3/SurfaceKt;->Surface(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Color;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+
+# ── Text & Typography ──
+HSPLandroidx/compose/material3/TextKt;->Text(Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Color;Landroidx/compose/ui/text/font/FontWeight;FLandroidx/compose/ui/unit/TextUnit;Landroidx/compose/ui/text/font/FontStyle;Landroidx/compose/ui/text/style/TextAlign;IZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+HSLandroidx/compose/material3/CardKt;->Card(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+
+# ── Icon Loading (AutoMirrored icons) ──
+HSLandroidx/compose/material/icons/Icons$AutoMirrored$FilledKt;->getMenuBook(Landroidx/compose/material/icons/Icons$AutoMirrored$Filled;)Landroidx/compose/ui/graphics/vector/ImageVector;
+HSLandroidx/compose/material/icons/Icons$FilledKt;->getHome(Landroidx/compose/material/icons/Icons$Filled;)Landroidx/compose/ui/graphics/vector/ImageVector;
+HSLandroidx/compose/material/icons/Icons$FilledKt;->getSettings(Landroidx/compose/material/icons/Icons$Filled;)Landroidx/compose/ui/graphics/vector/ImageVector;
+HSLandroidx/compose/material/icons/Icons$FilledKt;->getSearch(Landroidx/compose/material/icons/Icons$Filled;)Landroidx/compose/ui/graphics/vector/ImageVector;
+
+# ── ViewModel ──
+HSPLandroidx/lifecycle/viewmodel/compose/ViewModelKt;->viewModel(Landroidx/compose/runtime/Composer;ILjava/lang/Class;)Landroidx/lifecycle/ViewModel;
+HSPLisr/offlineproject/bcsguru/viewmodel/QuestionViewModelFactory;->create(Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;
+HSPLisr/offlineproject/bcsguru/viewmodel/QuestionViewModel;-><init>(Landroidx/lifecycle/SavedStateHandle;Lisr/offlineproject/bcsguru/repository/QuestionRepository;Lisr/offlineproject/bcsguru/repository/SyllabusRepository;Lisr/offlineproject/bcsguru/repository/DailyDoseRepository;)V
+
+# ── Coroutines ──
+HSPLkotlinx/coroutines/Dispatchers;->getIO()Lkotlinx/coroutines/CoroutineDispatcher;
+HSPLkotlinx/coroutines/Dispatchers;->getDefault()Lkotlinx/coroutines/CoroutineDispatcher;
+HSPLkotlinx/coroutines/Dispatchers;->getMain()Lkotlinx/coroutines/CoroutineDispatcher;
+
+# ── HomeScreen (first visible screen) ──
+HSPLisr/offlineproject/bcsguru/ui/screens/HomeScreenKt;->HomeScreen(Lisr/offlineproject/bcsguru/viewmodel/QuestionViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+
+# ── Repository Initialization ──
+HSPLisr/offlineproject/bcsguru/repository/SyllabusRepository;-><init>(Landroid/content/Context;)V
+HSPLisr/offlineproject/bcsguru/repository/QuestionRepository;-><init>(Landroid/content/Context;)V
+HSPLisr/offlineproject/bcsguru/data/QuestionDatabase;->getInstance(Landroid/content/Context;)Lisr/offlineproject/bcsguru/data/QuestionDatabase;
+HSPLisr/offlineproject/bcsguru/data/QuestionDatabase;->hasData()Z
+HSPLisr/offlineproject/bcsguru/data/QuestionDatabase;->count()I

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Official logo vector, converted from bcsguru.svg (Inkscape) — resolution-
+     independent, so it renders crisply at any size. Green #028000 fill with a
+     gold #B89F4A outline. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:pathData="m 44.752054,152.42971 h 30.710838 l -1.09673,225.43051 c 80.529918,6.98987 132.915378,31.39932 166.715468,69.06801 -54.88581,-30.98882 -118.78276,-47.34117 -194.135801,-45.0861 z"
+        android:fillColor="#028000"
+        android:fillAlpha="0.957"
+        android:fillType="evenOdd"
+        android:strokeColor="#B89F4A"
+        android:strokeWidth="3.17427"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="m 89.721532,116.93635 29.613888,2.87779 -1.09684,225.43057 c 79.21903,22.65953 105.51833,54.57572 127.23032,87.29436 C 193.55314,386.79068 141.63735,374.2487 89.721532,366.34873 Z"
+        android:fillColor="#028000"
+        android:fillAlpha="0.957"
+        android:fillType="evenOdd"
+        android:strokeColor="#B89F4A"
+        android:strokeWidth="3.17427"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="m 133.59406,82.402265 c 21.77505,5.32761 41.1052,13.86267 57.03418,26.859835 43.15999,-49.323305 122.84248,-47.909044 174.39334,-22.063445 -13.93377,4.22813 -30.39305,12.874225 -55.93746,37.411905 -81.92875,1.58284 -92.8134,37.05793 -112.97178,68.10872 -34.95607,93.37937 2.60737,120.30691 24.1299,144.85123 24.08175,23.61691 46.10241,47.00848 47.16296,68.10886 18.71904,-19.59537 40.03077,-29.66464 70.19609,-44.12699 79.62268,-31.75063 60.69385,-50.52202 70.19598,-74.82376 L 305.7937,285.76944 c 6.38059,-14.47017 1.47206,-29.91738 49.35654,-47.00471 l 126.13363,-0.95934 v 41.24903 c -9.49613,92.42421 -65.91672,118.72752 -127.23049,138.13615 l -88.84185,45.08622 C 221.70471,349.72632 178.19778,355.62914 134.69078,337.57051 Z"
+        android:fillColor="#028000"
+        android:fillAlpha="0.957"
+        android:fillType="evenOdd"
+        android:strokeColor="#B89F4A"
+        android:strokeWidth="3.17427"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="m 223.53267,316.46638 c 1.16804,-26.90272 18.94039,-51.38517 37.29159,-75.78304 -3.35201,-38.27263 21.32357,-64.92858 37.29176,-91.13159 -2.13254,16.54728 -2.54491,30.35828 1.09674,39.33046 1.24363,-16.62745 7.22156,-33.25493 14.25864,-49.88246 15.38371,-21.17765 39.71013,-31.92694 63.61514,-43.167595 l -6.58093,26.859835 c 8.16851,-15.51122 16.59515,-33.681805 21.93627,-34.534045 32.01402,-10.51073 62.63965,-23.449913 88.84199,-44.126828 -8.29106,39.187738 3.75626,81.340153 -87.74522,108.398593 l 47.16302,-3.83724 c -8.68361,23.46017 -36.76833,43.34807 -100.90689,56.59758 l 41.67893,-0.95939 c -24.01558,26.05044 -61.32908,34.6553 -96.51956,46.04549 26.73713,-41.42988 65.74676,-88.22654 144.77931,-152.525435 -34.88308,24.104805 -79.24437,28.828465 -176.5869,191.855875 -14.20301,7.05904 -20.8432,17.42524 -29.61389,26.85979 z"
+        android:fillColor="#028000"
+        android:fillAlpha="0.957"
+        android:fillType="evenOdd"
+        android:strokeColor="#B89F4A"
+        android:strokeWidth="3.17427"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

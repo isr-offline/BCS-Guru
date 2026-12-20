@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cal_widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_background_vibrant"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <!-- Header: logo, date -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Plain PNG, NOT @mipmap/ic_launcher: adaptive-icon XMLs fail to
+             inflate inside RemoteViews on several launchers. -->
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/widget_icon"
+            android:background="#33FFFFFF"
+            android:padding="2dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="BCS Guru"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/cal_widget_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="১২ আগস্ট"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Big weekday -->
+    <TextView
+        android:id="@+id/cal_widget_weekday"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="বুধবার"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="17sp" />
+
+    <!-- Week strip: 7 cells, today highlighted -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/cal_day_0"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="র"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:textColor="#CCFFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/cal_day_1"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="সো"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:textColor="#CCFFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/cal_day_2"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="ম"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:textColor="#CCFFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/cal_day_3"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="বু"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:textColor="#CCFFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/cal_day_4"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="বৃ"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:textColor="#CCFFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/cal_day_5"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="শু"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:textColor="#CCFFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/cal_day_6"
+            android:layout_width="0dp"
+            android:layout_height="30dp"
+            android:layout_weight="1"
+            android:text="শ"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:textColor="#CCFFFFFF"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Today's daily-goal progress -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- No style reference: explicit attributes only (launcher-safe). -->
+        <ProgressBar
+            android:id="@+id/cal_widget_goal_progress"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_weight="1"
+            android:max="100"
+            android:progress="0"
+            android:indeterminate="false"
+            android:indeterminateOnly="false"
+            android:minHeight="6dp"
+            android:maxHeight="6dp"
+            android:progressDrawable="@drawable/widget_goal_progress" />
+
+        <TextView
+            android:id="@+id/cal_widget_goal_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="০/৫০"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="9sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="আজকের লক্ষ্য অনুশীলন করুন 💪"
+        android:textColor="#CCFFFFFF"
+        android:textSize="9sp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+</LinearLayout>

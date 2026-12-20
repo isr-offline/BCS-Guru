@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 80% transparent (20% opacity) so the wallpaper shows through. -->
+    <gradient
+        android:startColor="#334F46E5"
+        android:centerColor="#337C3AED"
+        android:endColor="#33DB2777"
+        android:angle="45" />
+    <corners android:radius="24dp" />
+</shape>
